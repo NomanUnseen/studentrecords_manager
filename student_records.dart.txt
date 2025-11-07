@@ -1,0 +1,76 @@
+import 'dart:io';
+void main() {
+  List<Map<String, dynamic>> students = [
+  ]; //A list to keep records of all students.
+
+  while (true) {      //Let's run a loop and take input.
+    print('\n=== Enter student information ===');
+    stdout.write("Enter your Student Name :");
+    String name = stdin.readLineSync()!.trim();
+    String id;
+    while (true) {
+      stdout.write("Enter a unique ID:");
+      id = stdin.readLineSync()!.trim();
+      if (students.any((student) => student['id'] == id)) {
+        print("This ID is already used. Please try another.");
+      } else {
+        break;
+      }
+    }
+    double score;
+    while(true){
+      stdout.write('Score (0-100):');
+      String input  = stdin.readLineSync()!.trim();
+      score = double.tryParse(input) ?? -1;
+      if (score>=0 &&score <=100){
+        break;
+      } else{
+        print("Invalid score! Please enter a value between 0 and 100.");
+      }
+
+    }
+    String grade = getGrade(score);
+    students.add({
+      "name" : name,
+      "id" : id,
+      "score" : score,
+      "grade" : grade,
+
+    });
+    stdout.write("\nAdd another student? (yes/ no) : ");
+    String choice = stdin.readLineSync()!.trim().toLowerCase();
+    if(choice !='yes'){
+      break;
+    }
+
+  }
+  //showing the output
+  if(students.isEmpty){
+    print("\nNo student information was provided");
+    return;
+  }
+  print("\n" +"=" *40);
+print("Student results");
+print("=" *40);
+
+  students.sort((a, b) => b['score'].compareTo(a["score"]));
+  print('List sorted by score (highest to lowest):');
+  print("-"*40);
+  for(var student in students){
+    print("Name: ${student['name']}, Id: ${student['id']}, Score: ${student['score']}, Grade: ${student['grade']}");
+  }
+print('\nThe total number of students : ${students.length}');
+  double maxScore = students[0]['score']; //Highest and lowest score
+  double minScore = students[students.length-1]['score'];
+print("Highest score: $maxScore");
+print("Lowest Score: $minScore");
+
+}
+String getGrade(double score){
+  if (score >= 80) return "A+";
+  else if (score >= 70) return "A";
+  else if (score >= 60) return "B";
+  else if (score >= 50) return "C";
+  else if (score >= 40) return "D";
+  else return "F";
+}
